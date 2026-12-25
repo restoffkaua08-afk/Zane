@@ -1,72 +1,81 @@
 # ZANE
 
-**Zane** é um projeto de assistente pessoal inteligente com interface visual própria, interação por voz, automação residencial e execução controlada de tarefas em um computador Windows.
+**Zane** é um assistente pessoal em desenvolvimento, com interface visual própria, conversa por IA, memória local e futuras integrações de voz, automação residencial e tarefas autorizadas no Windows.
 
-> **Status:** planejamento e documentação. A implementação ainda não começou.
+> **Status atual:** protótipo de software 0.1.0 implementado. As integrações de voz, Echo Dot, Home Assistant e agente Windows ainda não estão ligadas.
 
-## Visão do projeto
+## O que já funciona no código
 
-A proposta é manter a infraestrutura e os dados principais localmente, utilizando o NVIDIA Nemotron em nuvem como modelo de linguagem inicial. O Home Assistant será responsável pela automação residencial; um serviço próprio fará a orquestração; um agente local, com permissões limitadas, poderá executar tarefas no Windows; e uma aplicação web apresentará o rosto animado do Zane em um tablet Android ou em outros dispositivos da rede.
+- Backend local em FastAPI.
+- Interface web responsiva com rosto robótico animado e estados de conversa.
+- Conversa por texto com NVIDIA NIM / modelos Nemotron via API compatível com OpenAI Chat Completions.
+- Histórico persistente local em SQLite.
+- Autenticação HTTP Basic para o painel e rotas privadas.
+- Indicadores de configuração dos componentes.
+- Testes automatizados do armazenamento e pipeline GitHub Actions.
 
-O Echo Dot poderá funcionar como terminal de áudio caso o modelo e o firmware sejam compatíveis com a solução escolhida. O projeto não dependerá exclusivamente dele.
+A chave NVIDIA fica no servidor, em arquivo .env não versionado. O modelo padrão configurado é um identificador inicial; confirme no catálogo NVIDIA qual modelo está habilitado para sua conta e atualize NVIDIA_MODEL se necessário.
 
-## Objetivos
+## Estrutura
 
-- Conversar com o Zane por voz.
-- Utilizar o Nemotron como inteligência central inicial.
-- Responder por áudio em português.
-- Exibir um rosto robótico animado em uma interface web.
-- Sincronizar a animação da boca com a fala.
-- Acessar o painel por tablet Android, celular ou computador.
-- Controlar dispositivos residenciais por meio do Home Assistant.
-- Executar tarefas autorizadas no Windows por meio de um agente local.
-- Manter memória e configurações persistentes localmente.
-- Permitir substituir modelos e terminais sem reconstruir o sistema.
+| Caminho | Responsabilidade |
+|---|---|
+| backend/app/main.py | API, autenticação e rotas |
+| backend/app/llm.py | Adaptador NVIDIA NIM |
+| backend/app/storage.py | Persistência SQLite |
+| web/ | Painel web e rosto animado |
+| tests/ | Testes automatizados |
+| docs/ | Arquitetura, execução e roadmap |
+| .env.example | Modelo de configuração |
+
+## Executar localmente
+
+Consulte [Guia de execução local](docs/EXECUCAO-LOCAL.md).
+
+Resumo no Windows:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+# Edite .env: chave NVIDIA e credenciais próprias
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Acesse http://127.0.0.1:8000. O navegador solicitará as credenciais configuradas no .env.
 
 ## Documentação
 
-- [Arquitetura e planejamento](docs/ARQUITETURA-E-PLANEJAMENTO.md)
+- [Arquitetura e planejamento original](docs/ARQUITETURA-E-PLANEJAMENTO.md)
+- [Execução local](docs/EXECUCAO-LOCAL.md)
+- [Status de implementação](docs/STATUS-IMPLEMENTACAO.md)
+- [Roadmap técnico](docs/ROADMAP-TECNICO.md)
 
-## Princípios de arquitetura
+## O que ainda não funciona
 
-1. **Separação de responsabilidades:** IA, voz, automação, interface e agente Windows serão componentes distintos.
-2. **Servidor central:** os serviços locais serão coordenados pelo computador principal.
-3. **Terminais substituíveis:** Echo e tablet serão interfaces, não o núcleo do sistema.
-4. **Memória local:** dados persistentes não dependerão exclusivamente do provedor de IA.
-5. **Segurança por padrão:** ferramentas terão permissões específicas e operações sensíveis exigirão confirmação.
-6. **Tolerância a falhas:** indisponibilidade da API não deverá impedir todas as funções locais.
+- Microfone, wake word, STT e TTS.
+- Sincronização labial com áudio real.
+- Integração com Echo Dot.
+- Home Assistant e dispositivos residenciais.
+- Agente Windows e execução de tarefas no PC.
+- Multiusuário e sessões separadas.
+- Acesso remoto seguro com HTTPS.
 
-## Tecnologias candidatas
+O modelo ainda não possui ferramentas conectadas e não consegue executar ações no PC ou na residência. A interface deixa isso explícito.
 
-- NVIDIA Nemotron / API NVIDIA
-- Home Assistant OS
-- VirtualBox ou hipervisor equivalente
-- Whisper para reconhecimento de fala
-- Piper para síntese de voz
-- Aplicação web (HTML, CSS, JavaScript ou framework)
-- WebSocket para atualização em tempo real
-- SQLite inicialmente
-- Agente local para Windows
+## Segurança
 
-As escolhas são provisórias e serão validadas durante o planejamento técnico.
+- Nunca versionar .env ou compartilhar chaves.
+- Não expor o protótipo diretamente à internet.
+- HTTP Basic sobre HTTP não cifra credenciais: use somente em rede doméstica confiável.
+- Para acesso fora da rede local, implementar HTTPS e autenticação mais robusta.
+- O futuro agente Windows deverá usar operações allowlist, permissões mínimas, confirmações e auditoria; não será permitido shell arbitrário solicitado pelo modelo.
 
-## Estado atual
+## Princípios
 
-| Área | Estado |
-|---|---|
-| Conceito e objetivos | Definidos inicialmente |
-| Arquitetura geral | Proposta |
-| Hardware do servidor | Pendente de levantamento |
-| Echo Dot | Modelo e firmware a validar |
-| Tablet Android | Compra planejada |
-| Integração Nemotron | Pendente |
-| Interface visual | Não iniciada |
-| Automação residencial | Não iniciada |
-| Agente Windows | Não iniciado |
-| Memória persistente | Não iniciada |
-
-## Próxima etapa
-
-Levantar as especificações do computador, definir orçamento e validar a compatibilidade do terminal de voz antes de realizar compras ou iniciar modificações em dispositivos.
-
-Consulte [o documento completo de arquitetura e planejamento](docs/ARQUITETURA-E-PLANEJAMENTO.md).
+1. Separação entre modelo, orquestração, interface, memória e integrações.
+2. Terminais substituíveis: Echo e tablet não são o núcleo.
+3. Dados persistentes locais e sob controle do usuário.
+4. Nenhuma ação sensível sem validação e autorização.
+5. Componentes locais devem informar claramente falhas de internet ou API.
