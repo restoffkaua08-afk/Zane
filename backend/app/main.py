@@ -4,7 +4,12 @@ from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException, status
+
+ROOT = Path(__file__).resolve().parents[2]
+WEB = ROOT / "web"
+load_dotenv(ROOT / ".env")
+
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
@@ -12,9 +17,6 @@ from pydantic import BaseModel, Field
 from .llm import ModelNotConfiguredError, ModelRequestError, generate_reply
 from .storage import add_message, clear_history, get_history, init_db
 
-ROOT = Path(__file__).resolve().parents[2]
-WEB = ROOT / "web"
-load_dotenv(ROOT / ".env")
 app = FastAPI(title="ZANE API", version="0.1.0")
 security = HTTPBasic()
 
