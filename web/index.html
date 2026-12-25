@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>ZANE — Assistente pessoal</title>
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body><main class="shell">
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">Z</span><span>ZANE<small>PERSONAL SYSTEM</small></span></a><div class="connection"><i class="dot"></i><span id="connection-label">CONECTANDO</span></div></header>
+<section class="hero"><div class="identity"><p class="eyebrow">INTERFACE DE ASSISTÊNCIA</p><h1>Bom dia, senhor.</h1><p class="subheading">Sistemas locais inicializados. Aguardando solicitação.</p></div>
+<div class="avatar-panel"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="robot" id="robot" data-state="idle" role="img" aria-label="Rosto animado do Zane"><div class="antenna"></div><div class="head"><div class="brow brow-left"></div><div class="brow brow-right"></div><div class="eyes"><span></span><span></span></div><div class="cheek cheek-left"></div><div class="cheek cheek-right"></div><div class="mouth"></div></div><div class="neck"></div></div><div class="avatar-caption"><span id="state-label">EM ESPERA</span><span class="equalizer"><i></i><i></i><i></i><i></i><i></i></span></div></div></section>
+<section class="workspace"><div class="chat-panel"><div class="panel-heading"><div><p class="eyebrow">CANAL PRINCIPAL</p><h2>Conversa</h2></div><button id="clear-chat" class="text-button" type="button">Limpar histórico</button></div>
+<div id="messages" class="messages" aria-live="polite"><article class="message assistant"><span class="message-label">ZANE</span><p>Sistema pronto. Configure a chave NVIDIA para ativar a conversa com o modelo.</p></article></div>
+<form id="chat-form" class="composer"><label class="sr-only" for="message-input">Digite sua mensagem</label><textarea id="message-input" rows="1" maxlength="4000" placeholder="Digite uma solicitação..." required></textarea><button id="send-button" type="submit">Enviar <b>↗</b></button></form><p class="privacy-note">As conversas são armazenadas no banco local deste servidor.</p></div>
+<aside class="system-panel"><div class="panel-heading"><div><p class="eyebrow">MONITORAMENTO</p><h2>Sistemas</h2></div><span class="live-tag">LOCAL</span></div><div class="system-list">
+<div class="system-row"><span class="system-icon">AI</span><div><b>Nemotron</b><small id="model-name">Aguardando configuração</small></div><span id="model-status" class="status-pill pending">PENDENTE</span></div>
+<div class="system-row"><span class="system-icon">DB</span><div><b>Memória local</b><small>SQLite · persistente</small></div><span class="status-pill online">LOCAL</span></div>
+<div class="system-row"><span class="system-icon">VOZ</span><div><b>Entrada e saída de voz</b><small>STT / TTS ainda não ligados</small></div><span class="status-pill pending">PENDENTE</span></div>
+<div class="system-row"><span class="system-icon">HA</span><div><b>Home Assistant</b><small>Integração residencial</small></div><span class="status-pill pending">PENDENTE</span></div>
+<div class="system-row"><span class="system-icon">PC</span><div><b>Agente Windows</b><small>Execução local controlada</small></div><span class="status-pill locked">DESATIVADO</span></div></div>
+<div class="notice"><span class="notice-icon">i</span><p>Esta versão conversa por texto. Ainda não controla dispositivos nem executa comandos no Windows.</p></div><div class="footer-meta"><span>BUILD 0.1.0</span><span>DESENVOLVIMENTO INICIAL</span></div></aside></section></main><script src="/assets/app.js" defer></script></body></html>
