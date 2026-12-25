@@ -1,11 +1,12 @@
-# Secrets and local configuration
+# Secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Local databases and backups
+# Local data
+data/
 *.sqlite
 *.sqlite3
 *.db
@@ -15,7 +16,16 @@
 *.log
 logs/
 
-# Operating system and editor files
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Operating system and editor
 .DS_Store
 Thumbs.db
 .vscode/
